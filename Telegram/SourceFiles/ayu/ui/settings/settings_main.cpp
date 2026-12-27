@@ -13,6 +13,7 @@
 #include "ayu/ui/settings/settings_filters.h"
 #include "ayu/ui/settings/settings_general.h"
 #include "ayu/ui/settings/settings_other.h"
+#include "ayu/ui/settings/settings_plugins.h"
 #include "ayu/ui/ayu_logo.h"
 #include "ayu/ayu_settings.h"
 #include "core/version.h"
@@ -116,6 +117,11 @@ void BuildCategories(SectionBuilder &builder) {
 		.title = tr::ayu_CategoryGeneral(),
 		.targetSection = AyuGeneral::Id(),
 		.icon = { &st::menuIconShowAll },
+	});
+	builder.addSectionButton({
+		.title = rpl::single(u"Плагины"_q),
+		.targetSection = AyuPluginsId(),
+		.icon = { &st::menuIconCustomize },
 	});
 	builder.addSectionButton({
 		.title = tr::ayu_CategoryAppearance(),
